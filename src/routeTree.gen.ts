@@ -11,10 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopRouteImport } from './routes/shop'
-import { Route as QuizRouteImport } from './routes/quiz'
-import { Route as IngredientsRouteImport } from './routes/ingredients'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -30,24 +27,9 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuizRoute = QuizRouteImport.update({
-  id: '/quiz',
-  path: '/quiz',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IngredientsRoute = IngredientsRouteImport.update({
-  id: '/ingredients',
-  path: '/ingredients',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CollectionsRoute = CollectionsRouteImport.update({
-  id: '/collections',
-  path: '/collections',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -75,10 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
-  '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
-  '/ingredients': typeof IngredientsRoute
-  '/quiz': typeof QuizRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -87,10 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
-  '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
-  '/ingredients': typeof IngredientsRoute
-  '/quiz': typeof QuizRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -100,10 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
-  '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
-  '/ingredients': typeof IngredientsRoute
-  '/quiz': typeof QuizRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -114,10 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/blog'
-    | '/collections'
     | '/contact'
-    | '/ingredients'
-    | '/quiz'
     | '/shop'
     | '/sitemap.xml'
     | '/product/$slug'
@@ -126,10 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/blog'
-    | '/collections'
     | '/contact'
-    | '/ingredients'
-    | '/quiz'
     | '/shop'
     | '/sitemap.xml'
     | '/product/$slug'
@@ -138,10 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/blog'
-    | '/collections'
     | '/contact'
-    | '/ingredients'
-    | '/quiz'
     | '/shop'
     | '/sitemap.xml'
     | '/product/$slug'
@@ -151,10 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BlogRoute: typeof BlogRoute
-  CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
-  IngredientsRoute: typeof IngredientsRoute
-  QuizRoute: typeof QuizRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ProductSlugRoute: typeof ProductSlugRoute
@@ -176,32 +137,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quiz': {
-      id: '/quiz'
-      path: '/quiz'
-      fullPath: '/quiz'
-      preLoaderRoute: typeof QuizRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ingredients': {
-      id: '/ingredients'
-      path: '/ingredients'
-      fullPath: '/ingredients'
-      preLoaderRoute: typeof IngredientsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/collections': {
-      id: '/collections'
-      path: '/collections'
-      fullPath: '/collections'
-      preLoaderRoute: typeof CollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -239,10 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BlogRoute: BlogRoute,
-  CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
-  IngredientsRoute: IngredientsRoute,
-  QuizRoute: QuizRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ProductSlugRoute: ProductSlugRoute,

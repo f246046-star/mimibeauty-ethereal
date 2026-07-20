@@ -1,31 +1,12 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
-type Theme = "light" | "dark";
-const ThemeCtx = createContext<{ theme: Theme; toggle: () => void }>({
-  theme: "dark",
-  toggle: () => {},
-});
-
+// Dark-only luxury theme — locked. Provider kept for API compatibility.
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-
   useEffect(() => {
-    const stored = (typeof window !== "undefined" && localStorage.getItem("mimi-theme")) as Theme | null;
-    const initial: Theme = stored ?? "dark";
-    setTheme(initial);
+    document.documentElement.classList.add("dark");
+    document.documentElement.style.colorScheme = "dark";
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("mimi-theme", theme);
-  }, [theme]);
-
-  return (
-    <ThemeCtx.Provider value={{ theme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) }}>
-      {children}
-    </ThemeCtx.Provider>
-  );
+  return <>{children}</>;
 }
 
-export const useTheme = () => useContext(ThemeCtx);
+export const useTheme = () => ({ theme: "dark" as const, toggle: () => {} });
